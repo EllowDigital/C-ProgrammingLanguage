@@ -1,0 +1,94 @@
+# ==============================
+# C Programming Source Files
+# ==============================
+
+# Keep .c files tracked
+# Git tracks .c files by default
+
+# ==============================
+# Compiled Executable Files
+# ==============================
+
+*.exe
+*.out
+*.o
+*.obj
+*.a
+*.lib
+*.dll
+*.so
+*.dylib
+*.class
+
+# ==============================
+# Debugging and Build Files
+# ==============================
+
+*.pdb
+*.ilk
+*.idb
+*.gch
+*.pch
+*.gcda
+*.gcno
+*.gcov
+core
+core.*
+
+# ==============================
+# Temporary Files
+# ==============================
+
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+*.orig
+*~
+*.log
+
+# ==============================
+# IDE and Editor Files
+# ==============================
+
+.vscode/
+.idea/
+*.code-workspace
+.project
+.cproject
+.settings/
+*.sublime-workspace
+*.sublime-project
+
+# ==============================
+# Operating System Files
+# ==============================
+
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# ==============================
+# Build Directories
+# ==============================
+
+build/
+bin/
+obj/
+Debug/
+Release/
+
+# ==============================
+# Generated Assembly Files
+# ==============================
+
+*.s
+*.asm
+
+# ==============================
+# Other Generated Files
+# ==============================
+
+*.stackdump
+compile_commands.json
