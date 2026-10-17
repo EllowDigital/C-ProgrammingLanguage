@@ -52,7 +52,6 @@ core.*
 # IDE and Editor Files
 # ==============================
 
-.vscode/
 .idea/
 *.code-workspace
 .project
