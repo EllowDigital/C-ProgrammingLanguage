@@ -15,8 +15,8 @@ A structured, practice-first C programming book for beginners, university studen
 | [04 — Arrays and strings](tutorials/04_arrays_and_strings/) | Arrays, matrices, string handling and bounds |
 | [05 — Pointers and memory](tutorials/05_pointers_and_memory/) | Addresses, pointer arithmetic, pointer-to-pointer and dynamic allocation |
 | [06 — User-defined types](tutorials/06_user_defined_types/) | Structures, unions, enums, layout and alignment |
-| [07 — Advanced C](tutorials/07_advanced_c/) | Preprocessor, files, errors, debugging, portability, security, concurrency and APIs |
-| [08 — Algorithms and data structures](tutorials/08_algorithms_and_data_structures/) | Searching, sorting, lists, stacks, queues, trees, hash tables and graphs |
+| [07 — Advanced C](tutorials/07_advanced_c/) | Memory model, integer safety, robust parsing, testing, POSIX systems programming, networking, security, concurrency and APIs |
+| [08 — Algorithms and data structures](tutorials/08_algorithms_and_data_structures/) | Searching, sorting, representation invariants, lists, stacks, queues, trees, hash tables and graphs |
 | [09 — Projects](tutorials/09_projects/) | Guided mini-projects and real-world project blueprints |
 | [10 — Exam preparation](tutorials/10_exam_prep/) | University-style revision, viva and concept questions |
 | [11 — Quick reference](tutorials/11_reference/) | Library map, format specifiers, complexity, compiler commands and review checklists |
@@ -28,6 +28,7 @@ A structured, practice-first C programming book for beginners, university studen
 - [C programming glossary](docs/GLOSSARY.md)
 - [C style guide](docs/C_STYLE_GUIDE.md)
 - [Project development workflow](docs/PROJECT_DEVELOPMENT_WORKFLOW.md)
+- [Complete course outline](docs/COURSE_OUTLINE.md)
 - [Compiler setup](docs/COMPILER_SETUP.md)
 - [Course outline](docs/COURSE_OUTLINE.md)
 - [Practice workspace](practice/README.md)

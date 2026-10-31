@@ -54,6 +54,7 @@ Each numbered C example is intended to be compiled separately because many examp
 | 17 | Dynamic memory allocation | [Dynamic memory](05_pointers_and_memory/17_dynamic_memory_allocation.c) |
 | 35 | Pointer-to-pointer, void pointers and callbacks | [Advanced pointers](05_pointers_and_memory/35_double_void_and_function_pointers.c) |
 | 36 | Safe dynamic arrays and realloc | [Dynamic arrays](05_pointers_and_memory/36_safe_dynamic_arrays.c) |
+| 76 | Dynamic-array invariants, realloc and ownership | [Dynamic array design](05_pointers_and_memory/76_dynamic_array_invariants_and_allocator_design.md) |
 
 ## Part 4 — User-defined types
 
@@ -94,6 +95,15 @@ Each numbered C example is intended to be compiled separately because many examp
 | 62 | Calling C from Python | [Interoperability](07_advanced_c/62_calling_c_from_python.md) |
 | 63 | C for numerical computing and AI/ML | [Numerical C](07_advanced_c/63_c_for_numeric_computing_and_ai_ml.md) |
 | 64 | Library API design and ABI | [Library design](07_advanced_c/64_library_api_design_and_abi.md) |
+| 73 | C memory model, storage duration and ownership | [Memory model](07_advanced_c/73_c_memory_model_stack_heap_and_object_lifetime.md) |
+| 74 | Integer conversions, overflow and portability | [Integer safety](07_advanced_c/74_integer_conversions_overflow_and_portability.md) |
+| 75 | Robust console input and parsing | [Input validation](07_advanced_c/75_robust_console_input_and_parsing.md) |
+| 79 | Unit, integration, property and fuzz testing | [Testing strategy](07_advanced_c/79_testing_strategy_unit_integration_and_fuzzing.md) |
+| 81 | POSIX processes, descriptors and I/O | [POSIX systems programming](07_advanced_c/81_posix_systems_programming_processes_and_file_descriptors.md) |
+| 82 | Process creation, pipes and signals | [Processes and IPC](07_advanced_c/82_process_creation_pipes_signals_and_exit_status.md) |
+| 83 | TCP sockets and network protocol design | [Network programming](07_advanced_c/83_network_programming_sockets_tcp_concepts.md) |
+| 84 | Threads, mutexes and race conditions | [Concurrency deep dive](07_advanced_c/84_concurrency_threads_mutexes_and_race_conditions.md) |
+| 85 | Secure coding and threat modelling | [Secure C](07_advanced_c/85_secure_coding_buffer_safety_and_threat_modeling.md) |
 
 ## Part 6 — Algorithms and data structures
 
@@ -109,6 +119,8 @@ Each numbered C example is intended to be compiled separately because many examp
 | 49 | Graph representation and BFS | [Graphs](08_algorithms_and_data_structures/49_graph_breadth_first_search.c) |
 | 50 | Dynamic programming and coin change | [Dynamic programming](08_algorithms_and_data_structures/50_dynamic_programming_coin_change.c) |
 | 51 | Matrix and vector operations | [Numerical arrays](08_algorithms_and_data_structures/51_matrix_vector_operations.c) |
+| 77 | Data structure invariants and complexity | [Data structure design](08_algorithms_and_data_structures/77_data_structures_invariants_and_complexity.md) |
+| 78 | Hash tables, trees and graph algorithms | [Algorithms in practice](08_algorithms_and_data_structures/78_hash_tables_trees_and_graph_algorithms.md) |
 
 ## Part 7 — Projects and exam preparation
 
@@ -116,6 +128,7 @@ Each numbered C example is intended to be compiled separately because many examp
 |---:|---|---|
 | 28 | Mini projects and capstone | [Project list](09_projects/28_mini_projects_and_capstone.md) |
 | 32 | Modular programming and build systems | [Multi-file programs](09_projects/32_modular_programming_and_build_systems.md) |
+| 80 | Makefiles and multi-file projects | [Build systems](09_projects/80_build_systems_makefiles_and_multi_file_projects.md) |
 | 65 | Real-world project blueprints | [Project blueprints](09_projects/65_real_world_project_blueprints.md) |
 | 29 | AKTU, viva and interview revision | [Exam revision](10_exam_prep/29_aktu_viva_interview_revision.md) |
 | 66 | Advanced C questions and self-test | [Question bank](10_exam_prep/66_advanced_c_concept_questions.md) |

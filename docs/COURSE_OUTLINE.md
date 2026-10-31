@@ -62,3 +62,22 @@ After completing the tutorials, exercises and projects, a learner should be able
 ## Important boundary
 
 This course provides a strong foundation, not mastery of every compiler, processor, operating system or C standard-library detail. Operating-system APIs, networking, embedded hardware and concurrency require platform-specific study and practical testing.
+
+
+## 11. Deeper textbook modules (Lessons 73–85)
+
+- Memory model: objects, storage duration, lifetime, pointer validity, alignment, ownership and allocation failure.
+- Integer correctness: promotions, usual arithmetic conversions, signed overflow, unsigned wraparound, shifts and portable checked arithmetic.
+- Input security: line acquisition, strtol parsing, complete-input validation, bounds and semantic checks.
+- Dynamic containers: length/capacity invariants, safe realloc, geometric growth and ownership transfer.
+- Data structures: representation invariants for arrays, lists, queues, hash tables, trees and graphs.
+- Testing: unit, integration, regression, property and fuzz testing; sanitizers and CI.
+- Build systems: headers, object files, separate compilation, Makefiles, dependency tracking and library linking.
+- POSIX systems programming: file descriptors, partial I/O, processes, exec, wait, pipes, signals and exit status.
+- Networking: TCP byte streams, message framing, network byte order, timeouts and resource limits.
+- Concurrency: data races, mutexes, atomics, memory ordering and thread lifetime.
+- Secure coding: buffer bounds, integer-overflow risks, untrusted format strings, resource limits and threat modelling.
+
+## Platform boundary
+
+Lessons using POSIX process, file-descriptor or socket APIs are explicitly platform-specific and are not expected to compile as ISO C on every platform. The portable C lessons remain separate from OS-specific systems programming.
