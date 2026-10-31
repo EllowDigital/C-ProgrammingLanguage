@@ -23,7 +23,7 @@ int main(void)
     }
 
     if (child == 0) {
-        const char message[] = "child process\\n";
+        const char message[] = "child process\n";
         (void)write(STDOUT_FILENO, message, sizeof message - 1);
         _exit(0);
     }
