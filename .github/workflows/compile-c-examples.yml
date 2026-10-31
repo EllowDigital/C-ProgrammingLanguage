@@ -1,0 +1,31 @@
+name: Compile C examples
+
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+    branches: [main, dev]
+
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Install GCC
+        run: sudo apt-get update && sudo apt-get install -y gcc
+      - name: Compile each standalone C file
+        shell: bash
+        run: |
+          set -euo pipefail
+          count=0
+          while IFS= read -r -d '' source; do
+            echo "::group::Compiling $source"
+            output="$(mktemp)"
+            gcc -std=c11 -Wall -Wextra -Wpedantic "$source" -o "$output" -lm
+            rm -f "$output"
+            echo "::endgroup::"
+            count=$((count + 1))
+          done < <(find tutorials practice -type f -name '*.c' -print0)
+          echo "Successfully compiled $count C source files."
+          test "$count" -gt 0

@@ -1,60 +1,105 @@
-# C Programming Language — Learning Examples
+# C Programming Language — Complete Learning Repository
 
-A small collection of C programs for practicing programming fundamentals, with beginner-friendly examples and college exercises.
+A structured, practice-first C programming curriculum for beginners and B.Tech CSE / AI & ML students. Learn the language from the first program through pointers, memory management, files, algorithms, data structures and practical projects.
 
-## Repository contents
+> **Recommended order:** start with [Tutorials](tutorials/README.md), follow the numbered lessons, and solve the exercises in [Practice](practice/).
 
-| File or folder | Topic |
+## Learning paths
+
+| Area | What you will learn |
 | --- | --- |
-| `00_hello_world.c` | First C program and standard output |
-| `01_variables.c` | Variable declarations and introductory expressions |
-| `03_data_types.c` | Fundamental C data types |
-| `college/area.c` | Area calculation exercise |
-| `college/odd-even.c` | Check whether an integer is odd or even |
-| `college/swap.c` | Swapping values |
+| [00 — Getting started](tutorials/00_getting_started/) | Program structure, compiler, first program |
+| [01 — Fundamentals](tutorials/01_fundamentals/) | Variables, data types, input/output, conversion, operators |
+| [02 — Control flow](tutorials/02_control_flow/) | if/else, switch, loops, break and continue |
+| [03 — Functions](tutorials/03_functions/) | Functions, parameters, return values and recursion |
+| [04 — Arrays and strings](tutorials/04_arrays_and_strings/) | Arrays, matrices and safe string handling |
+| [05 — Pointers and memory](tutorials/05_pointers_and_memory/) | Addresses, pointer arithmetic and dynamic allocation |
+| [06 — User-defined types](tutorials/06_user_defined_types/) | Structures, unions, enums and typedef |
+| [07 — Advanced C](tutorials/07_advanced_c/) | Scope, storage, preprocessor, files, bitwise operations, debugging and library |
+| [08 — Algorithms and data structures](tutorials/08_algorithms_and_data_structures/) | Searching, sorting, linked lists, stacks and queues |
+| [09 — Projects](tutorials/09_projects/) | Guided mini-projects and capstone |
+| [10 — Exam preparation](tutorials/10_exam_prep/) | AKTU-style revision, viva and programming questions |
 
-The collection may grow over time; use the filenames and source code as the source of truth for the current lesson list.
+Additional material:
+- [Study plan for B.Tech CSE (AI & ML)](docs/STUDY_PLAN.md)
+- [Compiler setup and run instructions](docs/COMPILER_SETUP.md)
+- [Course outline and outcomes](docs/COURSE_OUTLINE.md)
+- [College lab programs](practice/college_labs/)
+- [Quick examples](practice/quick_examples/)
+- [Topic-wise problem sets](practice/problem_sets/)
 
-## Requirements
+## Quick start
 
-Install a C compiler such as GCC (MinGW-w64 on Windows, or GCC/Clang on Linux/macOS) and a terminal.
-
-Check that the compiler is available:
+Install GCC or Clang and verify the compiler:
 
 ```bash
 gcc --version
 ```
 
-## Compile and run an example
+Compile one lesson at a time (each lesson is an independent program):
 
-### Windows (PowerShell with GCC)
-
+**Windows PowerShell**
 ```powershell
-gcc .\00_hello_world.c -o hello_world.exe
-.\hello_world.exe
+gcc -std=c11 -Wall -Wextra -Wpedantic .\tutorials\00_getting_started\01_hello_world.c -o hello.exe
+.\hello.exe
 ```
 
-### Linux or macOS
+**Linux / macOS**
+```bash
+gcc -std=c11 -Wall -Wextra -Wpedantic tutorials/00_getting_started/01_hello_world.c -o hello
+./hello
+```
+
+Use `-lm` when compiling the standard-library lesson that uses math functions on GCC/Linux/macOS:
 
 ```bash
-gcc 00_hello_world.c -o hello_world
-./hello_world
+gcc -std=c11 -Wall -Wextra -Wpedantic tutorials/07_advanced_c/27_standard_library_essentials.c -o standard_library -lm
 ```
 
-To run another program, replace the source filename and output name. Compile one example at a time because each source file may define its own `main()` function.
+## How to study each lesson
 
-## A good way to study
+1. Read the concept notes and comments before running the code.
+2. Predict the output and trace variable values on paper.
+3. Compile with warnings enabled and read every warning.
+4. Run the program, change the values and test edge cases.
+5. Complete the exercises without copying the example.
+6. Explain the concept aloud in your own words and revise it later.
 
-1. Read the program and identify the input, processing, and output.
-2. Predict the output before compiling.
-3. Compile and run it.
-4. Change one thing at a time and observe what happens.
-5. Write the same program from memory and explain each statement.
+## Course standards
+
+- Examples target portable ISO C11 unless a lesson says otherwise.
+- Compile with `-Wall -Wextra -Wpedantic`; warnings are useful feedback.
+- Each `.c` file is intended to be compiled separately unless noted.
+- Never commit generated executables or IDE build output.
+- Prefer input validation, clear function boundaries and explicit memory ownership.
+
+## Repository layout
+
+```text
+.
+├── .github/workflows/       # Automated compile checks
+├── .vscode/                 # Optional VS Code configuration
+├── docs/                    # Study plan, setup and course outline
+├── tutorials/               # Numbered lessons grouped by topic
+├── practice/
+│   ├── college_labs/        # College practical programs
+│   ├── problem_sets/         # Exercises organised by topic
+│   └── quick_examples/      # Small reference programs
+├── CONTRIBUTING.md
+├── CODE_OF_CONDUCT.md
+├── SECURITY.md
+└── LICENSE
+```
+
+## Branches
+
+- `main`: stable learning material.
+- `dev`: working branch; kept synchronised with `main` for this learning repository.
 
 ## Contributing
 
-Beginner-friendly corrections and new examples are welcome. Prefer small programs, descriptive filenames, clear comments, and portable standard C. Include the compile command and a sample input/output when relevant. Avoid submitting generated binaries or IDE build folders.
+Corrections and beginner-friendly examples are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request.
 
 ## License
 
-The original example code in this repository is licensed under the [MIT License](LICENSE). Any third-party code or assets retain their separate licenses.
+See [LICENSE](LICENSE).
