@@ -1,35 +1,64 @@
-# Course outline and learning outcomes
+# Complete C course outline and learning outcomes
 
-## Fundamentals
-Program structure, compilation, comments, identifiers, variables, constants, integer and floating types, character types, boolean values, format specifiers, input/output, type conversion, operators and expressions.
+This course is intended to take a beginner from the first program to the foundations needed to build, test, debug and maintain small C applications. Examples target ISO C11 unless a chapter identifies a newer optional feature or platform-specific API.
 
-## Control flow
-if, if/else, else-if chains, switch, for, while, do-while, nested loops, break and continue.
+## 1. Getting started and fundamentals
 
-## Program decomposition
-Function declarations, prototypes, definitions, arguments, return values, recursion, scope, storage duration and linkage.
+Program structure, compilation stages, standards, comments, identifiers, variables, constants, integer and floating types, character types, boolean values, format specifiers, input/output, type conversion, operators, integer promotions, overflow and undefined behaviour.
 
-## Collections and text
-One-dimensional arrays, multidimensional arrays, matrix operations, character arrays, null-terminated strings and safe string handling.
+## 2. Control flow and functions
 
-## Memory and data representation
-Addresses, pointers, dereferencing, pointer arithmetic, pointers and arrays, dynamic allocation, structures, unions, enumerations, typedef, bitwise operators and type qualifiers.
+if, if/else, else-if chains, switch, for, while, do-while, nested loops, break, continue, function declarations, prototypes, definitions, arguments, return values, recursion, scope, storage duration and linkage.
 
-## Practical programming
-Preprocessor directives, macros, header files, modular compilation, command-line arguments, standard library, file input/output, error handling, debugging and tests.
+## 3. Arrays and strings
 
-## Problem solving
-Linear and binary search, sorting, linked lists, stacks, queues and project design.
+One-dimensional arrays, multidimensional arrays, matrix operations, array-to-pointer conversion, bounds checking, character arrays, null-terminated strings, bounded input and safe text parsing.
+
+## 4. Pointers and memory
+
+Addresses, dereferencing, pointer arithmetic, pointers and arrays, pointer-to-pointer, void pointers, function pointers, dynamic allocation, realloc patterns, ownership, object lifetime, effective type, alignment and safe cleanup.
+
+## 5. User-defined types
+
+Structures, unions, enumerations, typedef, structure layout, padding, alignment, tagged unions and API-facing data design.
+
+## 6. Preprocessor and standard library
+
+Include guards, macros, conditional compilation, header/source separation, common standard headers, formatted I/O, string and memory functions, conversion routines, sorting and searching library functions.
+
+## 7. Files, errors and reliability
+
+Text and binary file I/O, serialization, parsing, errno, status codes, cleanup paths, unit tests, debugging, sanitizers, static analysis and code review.
+
+## 8. Algorithms and data structures
+
+Linear and binary search, insertion/selection/merge sorting, complexity analysis, linked lists, stacks, queues, trees, hash tables, graph representation, BFS, DFS and dynamic programming.
+
+## 9. Professional C development
+
+Modular compilation, build systems, API design, ABI awareness, portability, platform-specific APIs, command-line applications, secure coding, performance profiling and project documentation.
+
+## 10. Specialised directions
+
+Embedded C foundations, concurrency and atomics, C libraries called from Python, numerical computing, vectors, matrices and performance considerations relevant to AI/ML systems.
 
 ## Learning outcomes
 
-After completing the course and exercises, a learner should be able to:
+After completing the tutorials, exercises and projects, a learner should be able to:
+
 1. Read, write, compile and debug small standard C programs.
-2. Select suitable data types and operators.
+2. Select suitable types and reason about conversions and integer ranges.
 3. Use conditions, loops and functions to solve problems.
 4. Process arrays, matrices and strings while respecting bounds.
-5. Explain pointer behaviour and manage dynamic memory responsibly.
-6. Represent related data using structures and enumerations.
-7. Read and write files and split a program into multiple source/header files.
-8. Implement basic searching, sorting and data structures.
-9. Build, test and document a small original C project.
+5. Explain pointer behaviour, object lifetime and memory ownership.
+6. Allocate, resize and release memory responsibly.
+7. Represent related data using structures, unions and enumerations.
+8. Read and write files and handle errors deliberately.
+9. Split a program into multiple source and header files.
+10. Implement and analyse common algorithms and data structures.
+11. Use compiler warnings, tests and debugging tools.
+12. Build, test, document and explain original C projects.
+
+## Important boundary
+
+This course provides a strong foundation, not mastery of every compiler, processor, operating system or C standard-library detail. Operating-system APIs, networking, embedded hardware and concurrency require platform-specific study and practical testing.
