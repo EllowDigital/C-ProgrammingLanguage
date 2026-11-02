@@ -4,7 +4,7 @@
  */
 #include <stdio.h> // Declares standard input/output functions such as printf.
 
-int main(void)  // Program execution starts at main; void means no parameters.
+int main(void) // Program execution starts at main; void means no parameters.
 {
     // printf displays text. The escape sequence \n starts a new line.
     printf("Hello, world!\n");

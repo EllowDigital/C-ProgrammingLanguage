@@ -4,13 +4,15 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-typedef struct Node {
+typedef struct Node
+{
     int value;
     struct Node *previous;
     struct Node *next;
 } Node;
 
-typedef struct {
+typedef struct
+{
     Node *head;
     Node *tail;
     size_t length;
@@ -26,7 +28,8 @@ static void list_init(List *list)
 static int list_append(List *list, int value)
 {
     Node *node = malloc(sizeof *node);
-    if (node == NULL) {
+    if (node == NULL)
+    {
         return 0;
     }
 
@@ -34,9 +37,12 @@ static int list_append(List *list, int value)
     node->previous = list->tail;
     node->next = NULL;
 
-    if (list->tail != NULL) {
+    if (list->tail != NULL)
+    {
         list->tail->next = node;
-    } else {
+    }
+    else
+    {
         list->head = node;
     }
 
@@ -49,22 +55,30 @@ static int list_remove_first(List *list, int value)
 {
     Node *current = list->head;
 
-    while (current != NULL && current->value != value) {
+    while (current != NULL && current->value != value)
+    {
         current = current->next;
     }
-    if (current == NULL) {
+    if (current == NULL)
+    {
         return 0;
     }
 
-    if (current->previous != NULL) {
+    if (current->previous != NULL)
+    {
         current->previous->next = current->next;
-    } else {
+    }
+    else
+    {
         list->head = current->next;
     }
 
-    if (current->next != NULL) {
+    if (current->next != NULL)
+    {
         current->next->previous = current->previous;
-    } else {
+    }
+    else
+    {
         list->tail = current->previous;
     }
 
@@ -75,7 +89,8 @@ static int list_remove_first(List *list, int value)
 
 static void list_print_forward(const List *list)
 {
-    for (const Node *node = list->head; node != NULL; node = node->next) {
+    for (const Node *node = list->head; node != NULL; node = node->next)
+    {
         printf("%d ", node->value);
     }
     putchar('\n');
@@ -83,7 +98,8 @@ static void list_print_forward(const List *list)
 
 static void list_print_backward(const List *list)
 {
-    for (const Node *node = list->tail; node != NULL; node = node->previous) {
+    for (const Node *node = list->tail; node != NULL; node = node->previous)
+    {
         printf("%d ", node->value);
     }
     putchar('\n');
@@ -92,7 +108,8 @@ static void list_print_backward(const List *list)
 static void list_destroy(List *list)
 {
     Node *current = list->head;
-    while (current != NULL) {
+    while (current != NULL)
+    {
         Node *next = current->next;
         free(current);
         current = next;
@@ -105,9 +122,8 @@ int main(void)
     List numbers;
     list_init(&numbers);
 
-    if (!list_append(&numbers, 10) ||
-        !list_append(&numbers, 20) ||
-        !list_append(&numbers, 30)) {
+    if (!list_append(&numbers, 10) || !list_append(&numbers, 20) || !list_append(&numbers, 30))
+    {
         fputs("List allocation failed.\n", stderr);
         list_destroy(&numbers);
         return 1;

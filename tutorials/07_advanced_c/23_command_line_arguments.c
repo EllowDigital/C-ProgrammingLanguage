@@ -2,14 +2,15 @@
  * LESSON 23 — COMMAND-LINE ARGUMENTS
  * argc is the argument count; argv contains argument strings.
  */
-#include <stdio.h>
-#include <stdlib.h>
 #include <errno.h>
 #include <limits.h>
+#include <stdio.h>
+#include <stdlib.h>
 
 int main(int argc, char *argv[])
 {
-    if (argc != 2) {
+    if (argc != 2)
+    {
         fprintf(stderr, "Usage: %s <integer>\n", argv[0]);
         return 1;
     }
@@ -18,8 +19,8 @@ int main(int argc, char *argv[])
     char *end = NULL;
     long value = strtol(argv[1], &end, 10);
 
-    if (errno == ERANGE || end == argv[1] || *end != '\0' ||
-        value < INT_MIN || value > INT_MAX) {
+    if (errno == ERANGE || end == argv[1] || *end != '\0' || value < INT_MIN || value > INT_MAX)
+    {
         fprintf(stderr, "Please provide a valid integer.\n");
         return 1;
     }

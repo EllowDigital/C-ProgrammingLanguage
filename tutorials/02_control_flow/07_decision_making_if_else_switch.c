@@ -7,45 +7,59 @@ int main(void)
 {
     int marks;
     printf("Enter marks (0-100): ");
-    if (scanf("%d", &marks) != 1) {
+    if (scanf("%d", &marks) != 1)
+    {
         fprintf(stderr, "Please enter an integer.\n");
         return 1;
     }
 
-    if (marks < 0 || marks > 100) {
+    if (marks < 0 || marks > 100)
+    {
         printf("Marks are out of range.\n");
-    } else if (marks >= 90) {
+    }
+    else if (marks >= 90)
+    {
         printf("Grade A\n");
-    } else if (marks >= 75) {
+    }
+    else if (marks >= 75)
+    {
         printf("Grade B\n");
-    } else if (marks >= 60) {
+    }
+    else if (marks >= 60)
+    {
         printf("Grade C\n");
-    } else if (marks >= 40) {
+    }
+    else if (marks >= 40)
+    {
         printf("Grade D\n");
-    } else {
+    }
+    else
+    {
         printf("Needs improvement\n");
     }
 
     int choice;
     printf("Menu: 1 Add, 2 Subtract, 3 Multiply. Choose: ");
-    if (scanf("%d", &choice) != 1) {
+    if (scanf("%d", &choice) != 1)
+    {
         fprintf(stderr, "Invalid menu input.\n");
         return 1;
     }
 
     int a = 8, b = 3;
-    switch (choice) {
-        case 1:
-            printf("Sum = %d\n", a + b);
-            break; // Prevents falling through to the next case.
-        case 2:
-            printf("Difference = %d\n", a - b);
-            break;
-        case 3:
-            printf("Product = %d\n", a * b);
-            break;
-        default:
-            printf("Unknown choice.\n");
+    switch (choice)
+    {
+    case 1:
+        printf("Sum = %d\n", a + b);
+        break; // Prevents falling through to the next case.
+    case 2:
+        printf("Difference = %d\n", a - b);
+        break;
+    case 3:
+        printf("Product = %d\n", a * b);
+        break;
+    default:
+        printf("Unknown choice.\n");
     }
 
     return 0;

@@ -3,9 +3,10 @@
  */
 #include <stdio.h>
 
-enum Permission {
-    PERMISSION_READ    = 1u << 0,
-    PERMISSION_WRITE   = 1u << 1,
+enum Permission
+{
+    PERMISSION_READ = 1u << 0,
+    PERMISSION_WRITE = 1u << 1,
     PERMISSION_EXECUTE = 1u << 2
 };
 
@@ -22,10 +23,8 @@ int main(void)
     permissions |= PERMISSION_READ;
     permissions |= PERMISSION_WRITE;
 
-    printf("Read allowed: %s\n",
-           has_permission(permissions, PERMISSION_READ) ? "yes" : "no");
-    printf("Execute allowed: %s\n",
-           has_permission(permissions, PERMISSION_EXECUTE) ? "yes" : "no");
+    printf("Read allowed: %s\n", has_permission(permissions, PERMISSION_READ) ? "yes" : "no");
+    printf("Execute allowed: %s\n", has_permission(permissions, PERMISSION_EXECUTE) ? "yes" : "no");
 
     /* Turn a bit off with AND and NOT. */
     permissions &= ~PERMISSION_WRITE;

@@ -6,11 +6,13 @@
 
 static void insertion_sort(int values[], size_t length)
 {
-    for (size_t index = 1; index < length; ++index) {
+    for (size_t index = 1; index < length; ++index)
+    {
         int current = values[index];
         size_t position = index;
 
-        while (position > 0 && values[position - 1] > current) {
+        while (position > 0 && values[position - 1] > current)
+        {
             values[position] = values[position - 1];
             --position;
         }
@@ -20,16 +22,20 @@ static void insertion_sort(int values[], size_t length)
 
 static void selection_sort(int values[], size_t length)
 {
-    for (size_t start = 0; start < length; ++start) {
+    for (size_t start = 0; start < length; ++start)
+    {
         size_t smallest = start;
 
-        for (size_t index = start + 1; index < length; ++index) {
-            if (values[index] < values[smallest]) {
+        for (size_t index = start + 1; index < length; ++index)
+        {
+            if (values[index] < values[smallest])
+            {
                 smallest = index;
             }
         }
 
-        if (smallest != start) {
+        if (smallest != start)
+        {
             int temporary = values[start];
             values[start] = values[smallest];
             values[smallest] = temporary;
@@ -37,35 +43,41 @@ static void selection_sort(int values[], size_t length)
     }
 }
 
-static void merge(int values[], int temporary[], size_t low,
-                  size_t middle, size_t high)
+static void merge(int values[], int temporary[], size_t low, size_t middle, size_t high)
 {
     size_t left = low;
     size_t right = middle;
     size_t output = low;
 
-    while (left < middle && right < high) {
-        if (values[left] <= values[right]) {
+    while (left < middle && right < high)
+    {
+        if (values[left] <= values[right])
+        {
             temporary[output++] = values[left++];
-        } else {
+        }
+        else
+        {
             temporary[output++] = values[right++];
         }
     }
-    while (left < middle) {
+    while (left < middle)
+    {
         temporary[output++] = values[left++];
     }
-    while (right < high) {
+    while (right < high)
+    {
         temporary[output++] = values[right++];
     }
-    for (size_t index = low; index < high; ++index) {
+    for (size_t index = low; index < high; ++index)
+    {
         values[index] = temporary[index];
     }
 }
 
-static void merge_sort_range(int values[], int temporary[],
-                             size_t low, size_t high)
+static void merge_sort_range(int values[], int temporary[], size_t low, size_t high)
 {
-    if (high - low < 2) {
+    if (high - low < 2)
+    {
         return;
     }
 
@@ -77,12 +89,14 @@ static void merge_sort_range(int values[], int temporary[],
 
 static int merge_sort(int values[], size_t length)
 {
-    if (length < 2) {
+    if (length < 2)
+    {
         return 1;
     }
 
     int *temporary = malloc(length * sizeof *temporary);
-    if (temporary == NULL) {
+    if (temporary == NULL)
+    {
         return 0;
     }
 
@@ -93,7 +107,8 @@ static int merge_sort(int values[], size_t length)
 
 static void print_array(const int values[], size_t length)
 {
-    for (size_t index = 0; index < length; ++index) {
+    for (size_t index = 0; index < length; ++index)
+    {
         printf("%d ", values[index]);
     }
     putchar('\n');
@@ -109,7 +124,8 @@ int main(void)
     insertion_sort(first, length);
     selection_sort(second, length);
 
-    if (!merge_sort(third, length)) {
+    if (!merge_sort(third, length))
+    {
         fputs("Could not allocate merge buffer.\n", stderr);
         return 1;
     }

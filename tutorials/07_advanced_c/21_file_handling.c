@@ -8,40 +8,47 @@ int main(void)
     const char *filename = "learning_notes.txt";
     FILE *file = fopen(filename, "w"); // Create or truncate for writing.
 
-    if (file == NULL) {
+    if (file == NULL)
+    {
         perror("fopen for writing");
         return 1;
     }
 
-    if (fprintf(file, "C programming practice\nScore: %d\n", 95) < 0) {
+    if (fprintf(file, "C programming practice\nScore: %d\n", 95) < 0)
+    {
         perror("fprintf");
         fclose(file);
         return 1;
     }
 
-    if (fclose(file) == EOF) {
+    if (fclose(file) == EOF)
+    {
         perror("fclose");
         return 1;
     }
 
     file = fopen(filename, "r");
-    if (file == NULL) {
+    if (file == NULL)
+    {
         perror("fopen for reading");
         return 1;
     }
 
     char line[100];
-    while (fgets(line, sizeof line, file) != NULL) {
+    while (fgets(line, sizeof line, file) != NULL)
+    {
         fputs(line, stdout);
     }
 
-    if (ferror(file)) {
+    if (ferror(file))
+    {
         perror("file read");
         fclose(file);
         return 1;
     }
 
-    if (fclose(file) == EOF) {
+    if (fclose(file) == EOF)
+    {
         perror("fclose");
         return 1;
     }

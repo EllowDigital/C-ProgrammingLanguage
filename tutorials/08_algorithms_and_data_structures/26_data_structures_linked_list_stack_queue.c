@@ -5,7 +5,8 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-typedef struct Node {
+typedef struct Node
+{
     int value;
     struct Node *next;
 } Node;
@@ -13,7 +14,8 @@ typedef struct Node {
 int push_front(Node **head, int value)
 {
     Node *node = malloc(sizeof *node);
-    if (node == NULL) {
+    if (node == NULL)
+    {
         return 0;
     }
     node->value = value;
@@ -24,7 +26,8 @@ int push_front(Node **head, int value)
 
 void print_list(const Node *head)
 {
-    while (head != NULL) {
+    while (head != NULL)
+    {
         printf("%d -> ", head->value);
         head = head->next;
     }
@@ -33,7 +36,8 @@ void print_list(const Node *head)
 
 void free_list(Node *head)
 {
-    while (head != NULL) {
+    while (head != NULL)
+    {
         Node *next = head->next;
         free(head);
         head = next;
@@ -42,14 +46,16 @@ void free_list(Node *head)
 
 #define CAPACITY 5
 
-typedef struct {
+typedef struct
+{
     int data[CAPACITY];
     size_t size;
 } Stack;
 
 int stack_push(Stack *stack, int value)
 {
-    if (stack->size == CAPACITY) {
+    if (stack->size == CAPACITY)
+    {
         return 0;
     }
     stack->data[stack->size++] = value;
@@ -58,14 +64,16 @@ int stack_push(Stack *stack, int value)
 
 int stack_pop(Stack *stack, int *value)
 {
-    if (stack->size == 0 || value == NULL) {
+    if (stack->size == 0 || value == NULL)
+    {
         return 0;
     }
     *value = stack->data[--stack->size];
     return 1;
 }
 
-typedef struct {
+typedef struct
+{
     int data[CAPACITY];
     size_t head;
     size_t size;
@@ -73,7 +81,8 @@ typedef struct {
 
 int enqueue(Queue *queue, int value)
 {
-    if (queue->size == CAPACITY) {
+    if (queue->size == CAPACITY)
+    {
         return 0;
     }
     size_t tail = (queue->head + queue->size) % CAPACITY;
@@ -84,7 +93,8 @@ int enqueue(Queue *queue, int value)
 
 int dequeue(Queue *queue, int *value)
 {
-    if (queue->size == 0 || value == NULL) {
+    if (queue->size == 0 || value == NULL)
+    {
         return 0;
     }
     *value = queue->data[queue->head];
@@ -96,7 +106,8 @@ int dequeue(Queue *queue, int *value)
 int main(void)
 {
     Node *head = NULL;
-    if (!push_front(&head, 10) || !push_front(&head, 20)) {
+    if (!push_front(&head, 10) || !push_front(&head, 20))
+    {
         free_list(head);
         return 1;
     }
@@ -107,14 +118,16 @@ int main(void)
     int item;
     (void)stack_push(&stack, 5);
     (void)stack_push(&stack, 9);
-    if (stack_pop(&stack, &item)) {
+    if (stack_pop(&stack, &item))
+    {
         printf("Stack pop: %d\n", item);
     }
 
     Queue queue = {{0}, 0, 0};
     (void)enqueue(&queue, 100);
     (void)enqueue(&queue, 200);
-    if (dequeue(&queue, &item)) {
+    if (dequeue(&queue, &item))
+    {
         printf("Queue dequeue: %d\n", item);
     }
 

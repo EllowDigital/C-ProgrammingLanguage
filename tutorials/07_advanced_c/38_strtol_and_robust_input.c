@@ -11,7 +11,8 @@ static int parse_int(const char *text, int *result)
     char *end = NULL;
     long parsed;
 
-    if (text == NULL || result == NULL || *text == '\0') {
+    if (text == NULL || result == NULL || *text == '\0')
+    {
         return 0;
     }
 
@@ -19,18 +20,22 @@ static int parse_int(const char *text, int *result)
     parsed = strtol(text, &end, 10);
 
     /* No characters were converted, or trailing non-space text remains. */
-    if (end == text) {
+    if (end == text)
+    {
         return 0;
     }
-    while (*end == ' ' || *end == '\t' || *end == '\n' ||
-           *end == '\r' || *end == '\f' || *end == '\v') {
+    while (*end == ' ' || *end == '\t' || *end == '\n' || *end == '\r' || *end == '\f' ||
+           *end == '\v')
+    {
         ++end;
     }
-    if (*end != '\0') {
+    if (*end != '\0')
+    {
         return 0;
     }
 
-    if (errno == ERANGE || parsed < INT_MIN || parsed > INT_MAX) {
+    if (errno == ERANGE || parsed < INT_MIN || parsed > INT_MAX)
+    {
         return 0;
     }
 
@@ -43,11 +48,15 @@ int main(void)
     const char *samples[] = {"125", "-42", "12abc", "999999999999999999999"};
     size_t count = sizeof samples / sizeof samples[0];
 
-    for (size_t index = 0; index < count; ++index) {
+    for (size_t index = 0; index < count; ++index)
+    {
         int value;
-        if (parse_int(samples[index], &value)) {
+        if (parse_int(samples[index], &value))
+        {
             printf("'%s' -> %d\n", samples[index], value);
-        } else {
+        }
+        else
+        {
             printf("'%s' -> invalid integer\n", samples[index]);
         }
     }

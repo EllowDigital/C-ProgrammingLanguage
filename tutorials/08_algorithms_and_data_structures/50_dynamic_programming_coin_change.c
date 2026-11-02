@@ -16,22 +16,26 @@ int main(void)
     minimum[0] = 0;
     previous_coin[0] = 0;
 
-    for (int value = 1; value <= AMOUNT; ++value) {
+    for (int value = 1; value <= AMOUNT; ++value)
+    {
         minimum[value] = INT_MAX;
         previous_coin[value] = -1;
 
-        for (int coin_index = 0; coin_index < COIN_COUNT; ++coin_index) {
+        for (int coin_index = 0; coin_index < COIN_COUNT; ++coin_index)
+        {
             int coin = coins[coin_index];
 
             if (coin <= value && minimum[value - coin] != INT_MAX &&
-                minimum[value - coin] + 1 < minimum[value]) {
+                minimum[value - coin] + 1 < minimum[value])
+            {
                 minimum[value] = minimum[value - coin] + 1;
                 previous_coin[value] = coin;
             }
         }
     }
 
-    if (minimum[AMOUNT] == INT_MAX) {
+    if (minimum[AMOUNT] == INT_MAX)
+    {
         puts("The amount cannot be formed.");
         return 1;
     }
@@ -40,9 +44,11 @@ int main(void)
     printf("One solution: ");
 
     int remaining = AMOUNT;
-    while (remaining > 0) {
+    while (remaining > 0)
+    {
         int coin = previous_coin[remaining];
-        if (coin <= 0) {
+        if (coin <= 0)
+        {
             fputs("Internal reconstruction error.\n", stderr);
             return 1;
         }

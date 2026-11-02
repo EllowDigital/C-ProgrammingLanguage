@@ -10,12 +10,16 @@ static size_t lower_bound(const int values[], size_t length, int target)
     size_t low = 0;
     size_t high = length;
 
-    while (low < high) {
+    while (low < high)
+    {
         size_t middle = low + (high - low) / 2;
 
-        if (values[middle] < target) {
+        if (values[middle] < target)
+        {
             low = middle + 1;
-        } else {
+        }
+        else
+        {
             high = middle;
         }
     }
@@ -28,12 +32,16 @@ static size_t upper_bound(const int values[], size_t length, int target)
     size_t low = 0;
     size_t high = length;
 
-    while (low < high) {
+    while (low < high)
+    {
         size_t middle = low + (high - low) / 2;
 
-        if (values[middle] <= target) {
+        if (values[middle] <= target)
+        {
             low = middle + 1;
-        } else {
+        }
+        else
+        {
             high = middle;
         }
     }
@@ -51,8 +59,7 @@ int main(void)
 
     printf("First occurrence index: %zu\n", first);
     printf("Count of target: %zu\n", after_last - first);
-    printf("Insertion position for 5: %zu\n",
-           lower_bound(values, length, 5));
+    printf("Insertion position for 5: %zu\n", lower_bound(values, length, 5));
 
     return 0;
 }

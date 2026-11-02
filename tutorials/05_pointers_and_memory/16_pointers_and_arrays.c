@@ -9,9 +9,9 @@ int main(void)
     size_t length = sizeof values / sizeof values[0];
     int *ptr = values; // Array expression converts to pointer to first element.
 
-    for (size_t i = 0; i < length; ++i) {
-        printf("Index %zu: array=%d pointer=%d\n",
-               i, values[i], *(ptr + i));
+    for (size_t i = 0; i < length; ++i)
+    {
+        printf("Index %zu: array=%d pointer=%d\n", i, values[i], *(ptr + i));
     }
 
     // Pointer arithmetic moves by elements, not by individual bytes.
@@ -19,7 +19,8 @@ int main(void)
 
     // A function receives a pointer and a separate length.
     int total = 0;
-    for (size_t i = 0; i < length; ++i) {
+    for (size_t i = 0; i < length; ++i)
+    {
         total += *(ptr + i);
     }
     printf("Total = %d\n", total);

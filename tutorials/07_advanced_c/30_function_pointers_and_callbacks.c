@@ -5,15 +5,9 @@
  */
 #include <stdio.h>
 
-int add(int left, int right)
-{
-    return left + right;
-}
+int add(int left, int right) { return left + right; }
 
-int multiply(int left, int right)
-{
-    return left * right;
-}
+int multiply(int left, int right) { return left * right; }
 
 int calculate(int a, int b, int (*operation)(int, int))
 {
@@ -22,15 +16,13 @@ int calculate(int a, int b, int (*operation)(int, int))
 
 void for_each(int values[], size_t length, void (*callback)(int))
 {
-    for (size_t i = 0; i < length; ++i) {
+    for (size_t i = 0; i < length; ++i)
+    {
         callback(values[i]);
     }
 }
 
-void print_value(int value)
-{
-    printf("%d ", value);
-}
+void print_value(int value) { printf("%d ", value); }
 
 int main(void)
 {

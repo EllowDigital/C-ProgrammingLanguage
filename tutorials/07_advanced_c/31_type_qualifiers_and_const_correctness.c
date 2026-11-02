@@ -7,7 +7,8 @@ void print_values(const int values[], size_t length)
 {
     // const promises this function will not modify array elements through
     // this parameter.
-    for (size_t i = 0; i < length; ++i) {
+    for (size_t i = 0; i < length; ++i)
+    {
         printf("%d ", values[i]);
     }
     printf("\n");

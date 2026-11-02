@@ -6,23 +6,27 @@
 int main(void)
 {
     // for: useful when the number of iterations is known.
-    for (int i = 1; i <= 5; ++i) {
+    for (int i = 1; i <= 5; ++i)
+    {
         printf("%d ", i);
     }
     printf("\n");
 
     // while: checks the condition before each iteration.
     int count = 3;
-    while (count > 0) {
+    while (count > 0)
+    {
         printf("Countdown: %d\n", count);
         --count;
     }
 
     // do-while: body executes at least once.
     int choice;
-    do {
+    do
+    {
         printf("Enter 0 to exit: ");
-        if (scanf("%d", &choice) != 1) {
+        if (scanf("%d", &choice) != 1)
+        {
             fprintf(stderr, "Invalid input.\n");
             return 1;
         }
@@ -30,7 +34,8 @@ int main(void)
 
     // Sum 1 through 100.
     int sum = 0;
-    for (int n = 1; n <= 100; ++n) {
+    for (int n = 1; n <= 100; ++n)
+    {
         sum += n;
     }
     printf("Sum 1..100 = %d\n", sum);

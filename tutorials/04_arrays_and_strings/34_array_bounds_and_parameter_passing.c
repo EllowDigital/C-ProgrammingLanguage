@@ -7,7 +7,8 @@
 static void print_values(const int values[], size_t length)
 {
     /* An array parameter is adjusted to a pointer parameter. */
-    for (size_t index = 0; index < length; ++index) {
+    for (size_t index = 0; index < length; ++index)
+    {
         printf("%d ", values[index]);
     }
     putchar('\n');
@@ -16,7 +17,8 @@ static void print_values(const int values[], size_t length)
 static int sum_values(const int *values, size_t length)
 {
     int sum = 0;
-    for (size_t index = 0; index < length; ++index) {
+    for (size_t index = 0; index < length; ++index)
+    {
         sum += values[index];
     }
     return sum;
@@ -24,7 +26,8 @@ static int sum_values(const int *values, size_t length)
 
 static void double_values(int values[], size_t length)
 {
-    for (size_t index = 0; index < length; ++index) {
+    for (size_t index = 0; index < length; ++index)
+    {
         values[index] *= 2;
     }
 }

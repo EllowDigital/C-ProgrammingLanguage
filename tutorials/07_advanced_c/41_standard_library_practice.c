@@ -23,7 +23,8 @@ int main(void)
     qsort(values, count, sizeof values[0], compare_ints);
 
     printf("Sorted: ");
-    for (size_t index = 0; index < count; ++index) {
+    for (size_t index = 0; index < count; ++index)
+    {
         printf("%d ", values[index]);
     }
     putchar('\n');
@@ -35,11 +36,11 @@ int main(void)
     const char *text = "C Programming";
     printf("Text length: %zu\n", strlen(text));
 
-    printf("Uppercase first character: %c\n",
-           toupper((unsigned char)text[0]));
+    printf("Uppercase first character: %c\n", toupper((unsigned char)text[0]));
 
     char *copy = malloc(strlen(text) + 1);
-    if (copy == NULL) {
+    if (copy == NULL)
+    {
         fputs("Allocation failed.\n", stderr);
         return 1;
     }

@@ -5,22 +5,23 @@
 
 int main(void)
 {
-    int matrix[2][3] = {
-        {1, 2, 3},
-        {4, 5, 6}
-    };
+    int matrix[2][3] = {{1, 2, 3}, {4, 5, 6}};
 
     printf("Matrix:\n");
-    for (int row = 0; row < 2; ++row) {
-        for (int col = 0; col < 3; ++col) {
+    for (int row = 0; row < 2; ++row)
+    {
+        for (int col = 0; col < 3; ++col)
+        {
             printf("%d ", matrix[row][col]);
         }
         printf("\n");
     }
 
     int row_sums[2] = {0, 0};
-    for (int row = 0; row < 2; ++row) {
-        for (int col = 0; col < 3; ++col) {
+    for (int row = 0; row < 2; ++row)
+    {
+        for (int col = 0; col < 3; ++col)
+        {
             row_sums[row] += matrix[row][col];
         }
     }
@@ -31,14 +32,15 @@ int main(void)
     int other[2][3] = {{10, 10, 10}, {20, 20, 20}};
     int result[2][3];
 
-    for (int r = 0; r < 2; ++r) {
-        for (int c = 0; c < 3; ++c) {
+    for (int r = 0; r < 2; ++r)
+    {
+        for (int c = 0; c < 3; ++c)
+        {
             result[r][c] = matrix[r][c] + other[r][c];
         }
     }
 
-    printf("Added matrix first row: %d %d %d\n",
-           result[0][0], result[0][1], result[0][2]);
+    printf("Added matrix first row: %d %d %d\n", result[0][0], result[0][1], result[0][2]);
 
     return 0;
 }

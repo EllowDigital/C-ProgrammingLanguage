@@ -12,12 +12,14 @@
 
 static int add_nonnegative(int left, int right, int *result)
 {
-    if (result == NULL || left < 0 || right < 0) {
+    if (result == NULL || left < 0 || right < 0)
+    {
         return 0;
     }
 
     /* Check before adding so signed overflow never occurs. */
-    if (left > INT_MAX - right) {
+    if (left > INT_MAX - right)
+    {
         return 0;
     }
 
@@ -45,11 +47,13 @@ int main(void)
 
     /* Signed overflow is undefined behaviour: never demonstrate it by executing it. */
     int total = 0;
-    if (add_nonnegative(20, 22, &total)) {
+    if (add_nonnegative(20, 22, &total))
+    {
         printf("Safe addition: %d\n", total);
     }
 
-    if (!add_nonnegative(INT_MAX, 1, &total)) {
+    if (!add_nonnegative(INT_MAX, 1, &total))
+    {
         puts("The addition would overflow int; it was rejected.");
     }
 

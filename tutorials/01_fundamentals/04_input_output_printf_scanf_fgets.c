@@ -16,25 +16,29 @@ int main(void)
     char name[80];
 
     printf("Enter age and height in metres: ");
-    if (scanf("%d %lf", &age, &height) != 2) {
+    if (scanf("%d %lf", &age, &height) != 2)
+    {
         fprintf(stderr, "Invalid numeric input.\n");
         return 1;
     }
 
     printf("Enter your first initial: ");
-    if (scanf(" %c", &initial) != 1) {
+    if (scanf(" %c", &initial) != 1)
+    {
         fprintf(stderr, "Could not read initial.\n");
         return 1;
     }
 
     // Consume the rest of the current line before reading a full line.
     int ch;
-    while ((ch = getchar()) != '\n' && ch != EOF) {
+    while ((ch = getchar()) != '\n' && ch != EOF)
+    {
         /* discard remaining characters */
     }
 
     printf("Enter your full name: ");
-    if (fgets(name, sizeof name, stdin) == NULL) {
+    if (fgets(name, sizeof name, stdin) == NULL)
+    {
         fprintf(stderr, "Could not read name.\n");
         return 1;
     }

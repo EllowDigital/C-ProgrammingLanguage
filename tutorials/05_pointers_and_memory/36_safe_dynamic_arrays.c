@@ -5,7 +5,8 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-typedef struct {
+typedef struct
+{
     int *data;
     size_t length;
     size_t capacity;
@@ -26,12 +27,14 @@ static void array_destroy(IntArray *array)
 
 static int array_reserve(IntArray *array, size_t new_capacity)
 {
-    if (new_capacity <= array->capacity) {
+    if (new_capacity <= array->capacity)
+    {
         return 1;
     }
 
     /* Prevent multiplication overflow before asking realloc for bytes. */
-    if (new_capacity > SIZE_MAX / sizeof *array->data) {
+    if (new_capacity > SIZE_MAX / sizeof *array->data)
+    {
         return 0;
     }
 
@@ -39,9 +42,9 @@ static int array_reserve(IntArray *array, size_t new_capacity)
      * Use a temporary pointer. If realloc fails, the original allocation
      * remains valid and can still be freed.
      */
-    int *new_data = realloc(array->data,
-                            new_capacity * sizeof *array->data);
-    if (new_data == NULL) {
+    int *new_data = realloc(array->data, new_capacity * sizeof *array->data);
+    if (new_data == NULL)
+    {
         return 0;
     }
 
@@ -52,13 +55,12 @@ static int array_reserve(IntArray *array, size_t new_capacity)
 
 static int array_append(IntArray *array, int value)
 {
-    if (array->length == array->capacity) {
-        size_t next_capacity = (array->capacity == 0)
-                                   ? 4
-                                   : array->capacity * 2;
+    if (array->length == array->capacity)
+    {
+        size_t next_capacity = (array->capacity == 0) ? 4 : array->capacity * 2;
 
-        if (next_capacity < array->capacity ||
-            !array_reserve(array, next_capacity)) {
+        if (next_capacity < array->capacity || !array_reserve(array, next_capacity))
+        {
             return 0;
         }
     }
@@ -72,18 +74,20 @@ int main(void)
     IntArray numbers;
     array_init(&numbers);
 
-    for (int value = 10; value <= 50; value += 10) {
-        if (!array_append(&numbers, value)) {
+    for (int value = 10; value <= 50; value += 10)
+    {
+        if (!array_append(&numbers, value))
+        {
             fputs("Could not grow the dynamic array.\n", stderr);
             array_destroy(&numbers);
             return 1;
         }
     }
 
-    printf("Length: %zu, capacity: %zu\n",
-           numbers.length, numbers.capacity);
+    printf("Length: %zu, capacity: %zu\n", numbers.length, numbers.capacity);
 
-    for (size_t index = 0; index < numbers.length; ++index) {
+    for (size_t index = 0; index < numbers.length; ++index)
+    {
         printf("%d ", numbers.data[index]);
     }
     putchar('\n');

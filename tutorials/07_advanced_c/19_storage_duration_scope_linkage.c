@@ -3,8 +3,8 @@
  */
 #include <stdio.h>
 
-int file_value = 10;              // File scope, static storage duration, external linkage.
-static int private_value = 20;    // File scope, internal linkage.
+int file_value = 10;           // File scope, static storage duration, external linkage.
+static int private_value = 20; // File scope, internal linkage.
 
 void show_calls(void)
 {

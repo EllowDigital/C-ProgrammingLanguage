@@ -8,24 +8,24 @@
 #define ROWS 2
 #define COLS 3
 
-static void matrix_vector_multiply(
-    const double matrix[ROWS][COLS],
-    const double vector[COLS],
-    double result[ROWS])
+static void matrix_vector_multiply(const double matrix[ROWS][COLS], const double vector[COLS],
+                                   double result[ROWS])
 {
-    for (size_t row = 0; row < ROWS; ++row) {
+    for (size_t row = 0; row < ROWS; ++row)
+    {
         result[row] = 0.0;
-        for (size_t column = 0; column < COLS; ++column) {
+        for (size_t column = 0; column < COLS; ++column)
+        {
             result[row] += matrix[row][column] * vector[column];
         }
     }
 }
 
-static double dot_product(const double left[COLS],
-                          const double right[COLS])
+static double dot_product(const double left[COLS], const double right[COLS])
 {
     double result = 0.0;
-    for (size_t index = 0; index < COLS; ++index) {
+    for (size_t index = 0; index < COLS; ++index)
+    {
         result += left[index] * right[index];
     }
     return result;
@@ -33,19 +33,14 @@ static double dot_product(const double left[COLS],
 
 int main(void)
 {
-    const double matrix[ROWS][COLS] = {
-        {1.0, 2.0, 3.0},
-        {4.0, 5.0, 6.0}
-    };
+    const double matrix[ROWS][COLS] = {{1.0, 2.0, 3.0}, {4.0, 5.0, 6.0}};
     const double vector[COLS] = {2.0, 1.0, 3.0};
     double result[ROWS];
 
     matrix_vector_multiply(matrix, vector, result);
 
-    printf("Matrix-vector result: [%.1f, %.1f]\n",
-           result[0], result[1]);
-    printf("Dot product of vector with itself: %.1f\n",
-           dot_product(vector, vector));
+    printf("Matrix-vector result: [%.1f, %.1f]\n", result[0], result[1]);
+    printf("Dot product of vector with itself: %.1f\n", dot_product(vector, vector));
 
     return 0;
 }

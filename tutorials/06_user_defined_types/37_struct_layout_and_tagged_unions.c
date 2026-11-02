@@ -4,21 +4,25 @@
 #include <stddef.h>
 #include <stdio.h>
 
-typedef struct {
+typedef struct
+{
     char code;
     int quantity;
     double price;
 } Product;
 
-typedef enum {
+typedef enum
+{
     VALUE_INTEGER,
     VALUE_DECIMAL,
     VALUE_TEXT
 } ValueKind;
 
-typedef struct {
+typedef struct
+{
     ValueKind kind;
-    union {
+    union
+    {
         int integer;
         double decimal;
         const char *text;
@@ -27,11 +31,13 @@ typedef struct {
 
 static void print_value(const Value *value)
 {
-    if (value == NULL) {
+    if (value == NULL)
+    {
         return;
     }
 
-    switch (value->kind) {
+    switch (value->kind)
+    {
     case VALUE_INTEGER:
         printf("Integer: %d\n", value->data.integer);
         break;
@@ -59,8 +65,7 @@ int main(void)
      * end to satisfy alignment. Do not assume exact sizes or offsets.
      */
     Product item = {'A', 12, 19.95};
-    printf("Product %c: quantity %d, price %.2f\n",
-           item.code, item.quantity, item.price);
+    printf("Product %c: quantity %d, price %.2f\n", item.code, item.quantity, item.price);
 
     Value a = {.kind = VALUE_INTEGER, .data.integer = 25};
     Value b = {.kind = VALUE_DECIMAL, .data.decimal = 3.14159};
