@@ -18,7 +18,8 @@ int main(void)
     // Copy into a destination that is large enough.
     char greeting[80];
     int written = snprintf(greeting, sizeof greeting, "Hello, %s!", name);
-    if (written < 0 || (size_t)written >= sizeof greeting) {
+    if (written < 0 || (size_t)written >= sizeof greeting)
+    {
         fprintf(stderr, "Could not create greeting safely.\n");
         return 1;
     }
@@ -27,14 +28,16 @@ int main(void)
     // Read a line safely.
     char input[80];
     printf("Enter a sentence: ");
-    if (fgets(input, sizeof input, stdin) == NULL) {
+    if (fgets(input, sizeof input, stdin) == NULL)
+    {
         fprintf(stderr, "Input error.\n");
         return 1;
     }
     input[strcspn(input, "\n")] = '\0';
     printf("You entered: %s\n", input);
 
-    if (strcmp(name, "Ada") == 0) {
+    if (strcmp(name, "Ada") == 0)
+    {
         puts("Names match.");
     }
 

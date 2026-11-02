@@ -8,40 +8,43 @@
 
 #define TABLE_CAPACITY 11
 
-typedef struct {
+typedef struct
+{
     bool occupied;
     int key;
     int value;
 } Entry;
 
-typedef struct {
+typedef struct
+{
     Entry entries[TABLE_CAPACITY];
     size_t size;
 } HashTable;
 
 static void table_init(HashTable *table)
 {
-    for (size_t index = 0; index < TABLE_CAPACITY; ++index) {
+    for (size_t index = 0; index < TABLE_CAPACITY; ++index)
+    {
         table->entries[index].occupied = false;
     }
     table->size = 0;
 }
 
-static size_t hash_key(int key)
-{
-    return (unsigned int)key % TABLE_CAPACITY;
-}
+static size_t hash_key(int key) { return (unsigned int)key % TABLE_CAPACITY; }
 
 static int table_insert(HashTable *table, int key, int value)
 {
     size_t start = hash_key(key);
 
-    for (size_t probe = 0; probe < TABLE_CAPACITY; ++probe) {
+    for (size_t probe = 0; probe < TABLE_CAPACITY; ++probe)
+    {
         size_t index = (start + probe) % TABLE_CAPACITY;
         Entry *entry = &table->entries[index];
 
-        if (!entry->occupied || entry->key == key) {
-            if (!entry->occupied) {
+        if (!entry->occupied || entry->key == key)
+        {
+            if (!entry->occupied)
+            {
                 ++table->size;
             }
             entry->occupied = true;
@@ -58,15 +61,19 @@ static int table_get(const HashTable *table, int key, int *value)
 {
     size_t start = hash_key(key);
 
-    for (size_t probe = 0; probe < TABLE_CAPACITY; ++probe) {
+    for (size_t probe = 0; probe < TABLE_CAPACITY; ++probe)
+    {
         size_t index = (start + probe) % TABLE_CAPACITY;
         const Entry *entry = &table->entries[index];
 
-        if (!entry->occupied) {
+        if (!entry->occupied)
+        {
             return 0;
         }
-        if (entry->key == key) {
-            if (value != NULL) {
+        if (entry->key == key)
+        {
+            if (value != NULL)
+            {
                 *value = entry->value;
             }
             return 1;
@@ -86,9 +93,12 @@ int main(void)
     (void)table_insert(&table, 21, 210); /* Same initial bucket as 10. */
     (void)table_insert(&table, 32, 320);
 
-    if (table_get(&table, 21, &result)) {
+    if (table_get(&table, 21, &result))
+    {
         printf("Key 21 -> %d\n", result);
-    } else {
+    }
+    else
+    {
         puts("Key not found.");
     }
 

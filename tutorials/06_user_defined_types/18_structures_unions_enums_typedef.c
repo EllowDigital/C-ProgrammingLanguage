@@ -3,18 +3,21 @@
  */
 #include <stdio.h>
 
-typedef struct {
+typedef struct
+{
     int id;
     char name[40];
     double cgpa;
 } Student;
 
-union Number {
+union Number
+{
     int integer;
     float decimal;
 };
 
-enum Semester {
+enum Semester
+{
     FIRST = 1,
     SECOND,
     THIRD
@@ -23,8 +26,7 @@ enum Semester {
 int main(void)
 {
     Student student = {101, "Aarav", 8.4};
-    printf("ID: %d, Name: %s, CGPA: %.2f\n",
-           student.id, student.name, student.cgpa);
+    printf("ID: %d, Name: %s, CGPA: %.2f\n", student.id, student.name, student.cgpa);
 
     union Number number;
     number.integer = 25;

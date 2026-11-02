@@ -23,13 +23,12 @@ static int read_u32_be(FILE *file, uint32_t *value)
 {
     unsigned char bytes[4];
 
-    if (value == NULL || fread(bytes, 1, sizeof bytes, file) != sizeof bytes) {
+    if (value == NULL || fread(bytes, 1, sizeof bytes, file) != sizeof bytes)
+    {
         return 0;
     }
 
-    *value = ((uint32_t)bytes[0] << 24) |
-             ((uint32_t)bytes[1] << 16) |
-             ((uint32_t)bytes[2] << 8) |
+    *value = ((uint32_t)bytes[0] << 24) | ((uint32_t)bytes[1] << 16) | ((uint32_t)bytes[2] << 8) |
              (uint32_t)bytes[3];
     return 1;
 }
@@ -41,33 +40,39 @@ int main(void)
     uint32_t restored = 0;
 
     FILE *output = fopen(path, "wb");
-    if (output == NULL) {
+    if (output == NULL)
+    {
         perror("fopen for writing");
         return 1;
     }
 
-    if (!write_u32_be(output, original)) {
+    if (!write_u32_be(output, original))
+    {
         fputs("Write failed.\n", stderr);
         (void)fclose(output);
         return 1;
     }
-    if (fclose(output) != 0) {
+    if (fclose(output) != 0)
+    {
         perror("fclose after writing");
         return 1;
     }
 
     FILE *input = fopen(path, "rb");
-    if (input == NULL) {
+    if (input == NULL)
+    {
         perror("fopen for reading");
         return 1;
     }
 
-    if (!read_u32_be(input, &restored)) {
+    if (!read_u32_be(input, &restored))
+    {
         fputs("Read failed or file was too short.\n", stderr);
         (void)fclose(input);
         return 1;
     }
-    if (fclose(input) != 0) {
+    if (fclose(input) != 0)
+    {
         perror("fclose after reading");
         return 1;
     }

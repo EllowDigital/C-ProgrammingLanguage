@@ -4,7 +4,8 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-typedef struct TreeNode {
+typedef struct TreeNode
+{
     int key;
     struct TreeNode *left;
     struct TreeNode *right;
@@ -12,9 +13,11 @@ typedef struct TreeNode {
 
 static TreeNode *tree_insert(TreeNode *root, int key, int *success)
 {
-    if (root == NULL) {
+    if (root == NULL)
+    {
         TreeNode *node = malloc(sizeof *node);
-        if (node == NULL) {
+        if (node == NULL)
+        {
             *success = 0;
             return NULL;
         }
@@ -24,14 +27,19 @@ static TreeNode *tree_insert(TreeNode *root, int key, int *success)
         return node;
     }
 
-    if (key < root->key) {
+    if (key < root->key)
+    {
         TreeNode *child = tree_insert(root->left, key, success);
-        if (*success) {
+        if (*success)
+        {
             root->left = child;
         }
-    } else if (key > root->key) {
+    }
+    else if (key > root->key)
+    {
         TreeNode *child = tree_insert(root->right, key, success);
-        if (*success) {
+        if (*success)
+        {
             root->right = child;
         }
     }
@@ -41,8 +49,10 @@ static TreeNode *tree_insert(TreeNode *root, int key, int *success)
 
 static int tree_contains(const TreeNode *root, int key)
 {
-    while (root != NULL) {
-        if (key == root->key) {
+    while (root != NULL)
+    {
+        if (key == root->key)
+        {
             return 1;
         }
         root = key < root->key ? root->left : root->right;
@@ -52,7 +62,8 @@ static int tree_contains(const TreeNode *root, int key)
 
 static void print_in_order(const TreeNode *root)
 {
-    if (root == NULL) {
+    if (root == NULL)
+    {
         return;
     }
     print_in_order(root->left);
@@ -62,7 +73,8 @@ static void print_in_order(const TreeNode *root)
 
 static void tree_destroy(TreeNode *root)
 {
-    if (root == NULL) {
+    if (root == NULL)
+    {
         return;
     }
     tree_destroy(root->left);
@@ -75,10 +87,12 @@ int main(void)
     const int keys[] = {8, 3, 10, 1, 6, 14, 4, 7, 13};
     TreeNode *root = NULL;
 
-    for (size_t index = 0; index < sizeof keys / sizeof keys[0]; ++index) {
+    for (size_t index = 0; index < sizeof keys / sizeof keys[0]; ++index)
+    {
         int success = 1;
         root = tree_insert(root, keys[index], &success);
-        if (!success) {
+        if (!success)
+        {
             fputs("Tree allocation failed.\n", stderr);
             tree_destroy(root);
             return 1;

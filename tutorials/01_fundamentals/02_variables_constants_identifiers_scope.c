@@ -7,7 +7,7 @@
  */
 #include <stdio.h>
 
-int global_count = 100;  // File-scope variable; visible below its declaration.
+int global_count = 100; // File-scope variable; visible below its declaration.
 
 void demonstrate_static(void)
 {
@@ -19,12 +19,12 @@ void demonstrate_static(void)
 
 int main(void)
 {
-    int score;          // Declared, not yet initialised.
-    score = 75;         // Assign before reading.
-    score = 82;         // Reassignment replaces the old value.
+    int score;           // Declared, not yet initialised.
+    score = 75;          // Assign before reading.
+    score = 82;          // Reassignment replaces the old value.
     int attendance = 95; // Declaration and initialisation together.
 
-    const int MAX_MARKS = 100; // Cannot be modified through this identifier.
+    const int MAX_MARKS = 100;               // Cannot be modified through this identifier.
     int first = 10, second = 20, third = 30; // Multiple declarations.
 
     printf("Score: %d / %d\n", score, MAX_MARKS);

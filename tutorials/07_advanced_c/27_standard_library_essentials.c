@@ -2,11 +2,11 @@
  * LESSON 27 — STANDARD LIBRARY ESSENTIALS
  * On some GCC/Linux systems link this lesson with -lm.
  */
+#include <ctype.h>
+#include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include <math.h>
-#include <ctype.h>
 #include <time.h>
 
 int main(void)
@@ -28,7 +28,8 @@ int main(void)
 
     char *end = NULL;
     long parsed = strtol("123", &end, 10);
-    if (end != NULL && *end == '\0') {
+    if (end != NULL && *end == '\0')
+    {
         printf("Parsed integer: %ld\n", parsed);
     }
     return 0;

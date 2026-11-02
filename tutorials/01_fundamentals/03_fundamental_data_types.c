@@ -4,8 +4,8 @@
  * C's fundamental types include integer types, character type, floating
  * types, _Bool, and void. Exact sizes/ranges depend on the implementation.
  */
-#include <stdio.h>
 #include <stdbool.h>
+#include <stdio.h>
 
 int main(void)
 {

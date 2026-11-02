@@ -5,26 +5,22 @@
  */
 #include <stdio.h>
 
-static int add(int left, int right)
-{
-    return left + right;
-}
+static int add(int left, int right) { return left + right; }
 
-static int is_even(int value)
-{
-    return value % 2 == 0;
-}
+static int is_even(int value) { return value % 2 == 0; }
 
 static int tests_run = 0;
 static int tests_failed = 0;
 
-#define CHECK(expression)                                      \
-    do {                                                       \
-        ++tests_run;                                           \
-        if (!(expression)) {                                   \
-            ++tests_failed;                                    \
-            printf("FAIL at line %d: %s\n", __LINE__, #expression); \
-        }                                                      \
+#define CHECK(expression)                                                                          \
+    do                                                                                             \
+    {                                                                                              \
+        ++tests_run;                                                                               \
+        if (!(expression))                                                                         \
+        {                                                                                          \
+            ++tests_failed;                                                                        \
+            printf("FAIL at line %d: %s\n", __LINE__, #expression);                                \
+        }                                                                                          \
     } while (0)
 
 int main(void)

@@ -19,7 +19,8 @@ int main(void)
     printf("Updated value: %d\n", value);
 
     int *not_set = NULL; // Null pointer points to no object.
-    if (not_set == NULL) {
+    if (not_set == NULL)
+    {
         puts("Pointer is null; do not dereference it.");
     }
 

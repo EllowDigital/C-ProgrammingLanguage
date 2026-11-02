@@ -1,12 +1,13 @@
 /*
  * LESSON 24 — DEBUGGING, ERRORS AND TESTING
  */
-#include <stdio.h>
 #include <assert.h>
+#include <stdio.h>
 
 int divide(int numerator, int denominator, int *result)
 {
-    if (result == NULL || denominator == 0) {
+    if (result == NULL || denominator == 0)
+    {
         return 0; // Report failure.
     }
     *result = numerator / denominator;
@@ -19,7 +20,8 @@ int main(void)
     assert(divide(12, 3, &answer) == 1);
     assert(answer == 4);
 
-    if (!divide(10, 0, &answer)) {
+    if (!divide(10, 0, &answer))
+    {
         puts("Cannot divide by zero.");
     }
 

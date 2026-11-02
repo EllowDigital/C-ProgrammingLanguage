@@ -11,12 +11,14 @@ int main(void)
     size_t count = 5;
 
     int *values = malloc(count * sizeof *values);
-    if (values == NULL) {
+    if (values == NULL)
+    {
         fprintf(stderr, "Memory allocation failed.\n");
         return 1;
     }
 
-    for (size_t i = 0; i < count; ++i) {
+    for (size_t i = 0; i < count; ++i)
+    {
         values[i] = (int)(i + 1U) * 10;
     }
 
@@ -24,18 +26,21 @@ int main(void)
     // if realloc fails.
     size_t larger_count = 8;
     int *temporary = realloc(values, larger_count * sizeof *values);
-    if (temporary == NULL) {
+    if (temporary == NULL)
+    {
         free(values);
         fprintf(stderr, "Could not resize memory.\n");
         return 1;
     }
     values = temporary;
 
-    for (size_t i = count; i < larger_count; ++i) {
+    for (size_t i = count; i < larger_count; ++i)
+    {
         values[i] = 0; // Newly added realloc memory is uninitialised.
     }
 
-    for (size_t i = 0; i < larger_count; ++i) {
+    for (size_t i = 0; i < larger_count; ++i)
+    {
         printf("%d ", values[i]);
     }
     printf("\n");

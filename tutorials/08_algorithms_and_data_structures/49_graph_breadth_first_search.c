@@ -1,14 +1,12 @@
 /*
  * LESSON 49 — GRAPH REPRESENTATION AND BREADTH-FIRST SEARCH
  */
-#include <stdio.h>
 #include <stddef.h>
+#include <stdio.h>
 
 #define VERTEX_COUNT 6
 
-static void breadth_first_search(
-    const int graph[VERTEX_COUNT][VERTEX_COUNT],
-    size_t start)
+static void breadth_first_search(const int graph[VERTEX_COUNT][VERTEX_COUNT], size_t start)
 {
     int visited[VERTEX_COUNT] = {0};
     size_t queue[VERTEX_COUNT];
@@ -18,12 +16,15 @@ static void breadth_first_search(
     visited[start] = 1;
     queue[rear++] = start;
 
-    while (front < rear) {
+    while (front < rear)
+    {
         size_t current = queue[front++];
         printf("%zu ", current);
 
-        for (size_t neighbour = 0; neighbour < VERTEX_COUNT; ++neighbour) {
-            if (graph[current][neighbour] && !visited[neighbour]) {
+        for (size_t neighbour = 0; neighbour < VERTEX_COUNT; ++neighbour)
+        {
+            if (graph[current][neighbour] && !visited[neighbour])
+            {
                 visited[neighbour] = 1;
                 queue[rear++] = neighbour;
             }
@@ -34,14 +35,9 @@ static void breadth_first_search(
 
 int main(void)
 {
-    const int graph[VERTEX_COUNT][VERTEX_COUNT] = {
-        {0, 1, 1, 0, 0, 0},
-        {1, 0, 0, 1, 1, 0},
-        {1, 0, 0, 0, 0, 1},
-        {0, 1, 0, 0, 0, 0},
-        {0, 1, 0, 0, 0, 1},
-        {0, 0, 1, 0, 1, 0}
-    };
+    const int graph[VERTEX_COUNT][VERTEX_COUNT] = {{0, 1, 1, 0, 0, 0}, {1, 0, 0, 1, 1, 0},
+                                                   {1, 0, 0, 0, 0, 1}, {0, 1, 0, 0, 0, 0},
+                                                   {0, 1, 0, 0, 0, 1}, {0, 0, 1, 0, 1, 0}};
 
     puts("BFS starting at vertex 0:");
     breadth_first_search(graph, 0);

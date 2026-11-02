@@ -7,11 +7,13 @@
 #define SQUARE(value) ((value) * (value))
 
 /* A statement-like macro should behave as one statement. */
-#define PRINT_IF_POSITIVE(value)              \
-    do {                                      \
-        if ((value) > 0) {                    \
-            printf("%d is positive\n", (value)); \
-        }                                     \
+#define PRINT_IF_POSITIVE(value)                                                                   \
+    do                                                                                             \
+    {                                                                                              \
+        if ((value) > 0)                                                                           \
+        {                                                                                          \
+            printf("%d is positive\n", (value));                                                   \
+        }                                                                                          \
     } while (0)
 
 #if defined(__STDC_VERSION__) && __STDC_VERSION__ >= 201112L

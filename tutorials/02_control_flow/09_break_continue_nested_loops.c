@@ -5,20 +5,25 @@
 
 int main(void)
 {
-    for (int i = 1; i <= 10; ++i) {
-        if (i == 4) {
+    for (int i = 1; i <= 10; ++i)
+    {
+        if (i == 4)
+        {
             continue; // Skip this iteration.
         }
-        if (i == 8) {
-            break;    // Exit the nearest loop.
+        if (i == 8)
+        {
+            break; // Exit the nearest loop.
         }
         printf("%d ", i);
     }
     printf("\n");
 
     // Nested loops: a loop inside another loop.
-    for (int row = 1; row <= 3; ++row) {
-        for (int col = 1; col <= 4; ++col) {
+    for (int row = 1; row <= 3; ++row)
+    {
+        for (int col = 1; col <= 4; ++col)
+        {
             printf("* ");
         }
         printf("\n");

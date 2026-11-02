@@ -1,54 +1,54 @@
 
-#include <stdio.h>  // Preprocessor directive: includes standard input/output functions
+#include <stdio.h> // Preprocessor directive: includes standard input/output functions
 
-int globalNumber = 100;  // Global variable (declared outside all functions)
+int globalNumber = 100; // Global variable (declared outside all functions)
 
-int main()  // Main function: program execution starts here
+int main() // Main function: program execution starts here
 {
     // ==========================================
     // 1. VARIABLE DECLARATION
     // ==========================================
 
-    int a;  // Declaration: creating an integer variable
+    int a; // Declaration: creating an integer variable
 
     // ==========================================
     // 2. VARIABLE INITIALIZATION
     // ==========================================
 
-    int b = 5;  // Initialization: declaring and assigning a value together
+    int b = 5; // Initialization: declaring and assigning a value together
 
     // ==========================================
     // 3. VARIABLE ASSIGNMENT
     // ==========================================
 
-    a = 10;  // Assignment: giving a value to an already declared variable
+    a = 10; // Assignment: giving a value to an already declared variable
 
     // ==========================================
     // 4. VARIABLE REASSIGNMENT / UPDATING
     // ==========================================
 
-    a = 20;  // Updating the existing value of a
+    a = 20; // Updating the existing value of a
 
     // ==========================================
     // 5. DIFFERENT TYPES OF VARIABLES
     // ==========================================
 
-    int age = 18;               // Integer variable
-    float height = 5.8f;        // Float variable
-    double price = 999.99;      // Double variable
-    char grade = 'A';           // Character variable
+    int age = 18;          // Integer variable
+    float height = 5.8f;   // Float variable
+    double price = 999.99; // Double variable
+    char grade = 'A';      // Character variable
 
     // ==========================================
     // 6. MULTIPLE VARIABLE DECLARATION
     // ==========================================
 
-    int x = 10, y = 20, z = 30;  // Declaring multiple variables together
+    int x = 10, y = 20, z = 30; // Declaring multiple variables together
 
     // ==========================================
     // 7. CONSTANT VARIABLE
     // ==========================================
 
-    const int MAX_MARKS = 100;  // Constant: cannot be modified
+    const int MAX_MARKS = 100; // Constant: cannot be modified
 
     // MAX_MARKS = 200; // ERROR: Cannot change a const variable
 
@@ -58,7 +58,7 @@ int main()  // Main function: program execution starts here
 
     int first = 10;
     int second = 20;
-    int temp;  // Temporary variable used for swapping
+    int temp; // Temporary variable used for swapping
 
     temp = first;
     first = second;
@@ -83,11 +83,11 @@ int main()  // Main function: program execution starts here
 
     int number = 10;
 
-    number += 5;  // Same as number = number + 5
-    number -= 2;  // Same as number = number - 2
-    number *= 2;  // Same as number = number * 2
-    number /= 2;  // Same as number = number / 2
-    number %= 3;  // Same as number = number % 3
+    number += 5; // Same as number = number + 5
+    number -= 2; // Same as number = number - 2
+    number *= 2; // Same as number = number * 2
+    number /= 2; // Same as number = number / 2
+    number %= 3; // Same as number = number % 3
 
     // ==========================================
     // 11. INCREMENT AND DECREMENT OPERATORS
@@ -95,8 +95,8 @@ int main()  // Main function: program execution starts here
 
     int count = 5;
 
-    count++;  // Increment: increases value by 1
-    count--;  // Decrement: decreases value by 1
+    count++; // Increment: increases value by 1
+    count--; // Decrement: decreases value by 1
 
     // ==========================================
     // 12. GLOBAL VARIABLE
@@ -110,14 +110,14 @@ int main()  // Main function: program execution starts here
     // 13. LOCAL VARIABLE
     // ==========================================
 
-    int localNumber = 50;  // Local variable: accessible inside main()
+    int localNumber = 50; // Local variable: accessible inside main()
 
     // ==========================================
     // 14. BLOCK SCOPE VARIABLE
     // ==========================================
 
     {
-        int blockNumber = 500;  // Accessible only inside this block
+        int blockNumber = 500; // Accessible only inside this block
 
         printf("\nBlock Number = %d\n", blockNumber);
     }
@@ -195,5 +195,5 @@ int main()  // Main function: program execution starts here
 
     printf("\n\nProgram executed successfully!\n");
 
-    return 0;  // Returns 0 to indicate successful execution
+    return 0; // Returns 0 to indicate successful execution
 }

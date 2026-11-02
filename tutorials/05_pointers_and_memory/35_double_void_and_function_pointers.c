@@ -1,8 +1,8 @@
 /*
  * LESSON 35 — POINTER TO POINTER, VOID POINTER AND CALLBACKS
  */
-#include <stdio.h>
 #include <stddef.h>
+#include <stdio.h>
 
 static void set_integer(void *address, int value)
 {
@@ -17,26 +17,22 @@ static void set_integer(void *address, int value)
 static void replace_pointer(int **location, int *replacement)
 {
     /* A pointer-to-pointer lets a function change the caller's pointer. */
-    if (location != NULL) {
+    if (location != NULL)
+    {
         *location = replacement;
     }
 }
 
 typedef int (*Operation)(int, int);
 
-static int add(int left, int right)
-{
-    return left + right;
-}
+static int add(int left, int right) { return left + right; }
 
-static int multiply(int left, int right)
-{
-    return left * right;
-}
+static int multiply(int left, int right) { return left * right; }
 
 static int calculate(int left, int right, Operation operation)
 {
-    if (operation == NULL) {
+    if (operation == NULL)
+    {
         return 0;
     }
     return operation(left, right);

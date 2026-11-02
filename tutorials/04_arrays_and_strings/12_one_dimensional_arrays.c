@@ -9,15 +9,18 @@ int main(void)
     size_t count = sizeof marks / sizeof marks[0];
 
     printf("Elements:\n");
-    for (size_t i = 0; i < count; ++i) {
+    for (size_t i = 0; i < count; ++i)
+    {
         printf("marks[%zu] = %d\n", i, marks[i]);
     }
 
     int total = 0;
     int maximum = marks[0];
-    for (size_t i = 0; i < count; ++i) {
+    for (size_t i = 0; i < count; ++i)
+    {
         total += marks[i];
-        if (marks[i] > maximum) {
+        if (marks[i] > maximum)
+        {
             maximum = marks[i];
         }
     }

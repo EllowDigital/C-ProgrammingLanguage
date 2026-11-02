@@ -27,15 +27,9 @@ int main(void)
     return 0;
 }
 
-int add(int left, int right)
-{
-    return left + right;
-}
+int add(int left, int right) { return left + right; }
 
-void print_line(void)
-{
-    puts("--------------------");
-}
+void print_line(void) { puts("--------------------"); }
 
 void increase_copy(int value)
 {
@@ -44,7 +38,8 @@ void increase_copy(int value)
 
 void increase_original(int *value)
 {
-    if (value != NULL) {
+    if (value != NULL)
+    {
         ++(*value); // Pointer lets this function modify caller's object.
     }
 }
